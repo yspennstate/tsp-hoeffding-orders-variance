@@ -1,0 +1,549 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Avg}{\operatorname{Avg}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title[Hoeffding orders of the random travelling salesman tour]{Every fixed Hoeffding order carries variance of the random planar travelling salesman tour}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $T_n$ be the length of the shortest closed tour through $n$ independent uniform points of the unit square, and let $W_{n,k}$ be the variance of the order-$k$ term of its Hoeffding decomposition, the sum over all $k$-sets of cities of the components that depend on exactly those cities. We prove that $\liminf_{n\to\infty}W_{n,k}>0$ for every fixed $k\ge2$. Consequently, for every fixed $K$, no sum of functions each depending on at most $K$ cities approximates $T_n$ in mean square with an error tending to zero. Two ingredients may be of independent interest: the mean cost $\delta_n=\E T_n-\E T_{n-1}$ of one more city satisfies $|\delta_{n+1}-\delta_n|=O(n^{-3/4})$, and $\sqrt n\,\delta_n$ is bounded below by a positive constant, by a complete version of a deletion argument of Chatterjee. Averaged over sample sizes $n$ in macroscopic windows, the order-two variance is at least $0.00413$; with a published lower bound for the Beardwood--Halton--Hammersley constant the bound becomes $0.00415$, and with a recent computer-assisted one it becomes $0.00428$. Combined with the Gaussian limit theorem recently announced by Su, which includes convergence of the variance, this shows that the limiting variance of $T_n$ is at least $0.00413$, provided Su's theorem holds. The variance carried by orders above $K$ is at most $4/(\pi(K+1))+o(1)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $Q=[0,1]^2$ and let $X_1,X_2,\dots$ be independent uniform points of $Q$, called cities. For a finite set $S\subset Q$ let $T(S)$ be the length of a shortest closed tour through $S$, with $T(S)=0$ if $|S|\le1$ and $T(S)=2|x-y|$ if $S=\{x,y\}$. Put $T_n=T(\{X_1,\dots,X_n\})$, $m_n=\E T_n$ (so $m_0=m_1=0$) and
+\[
+ \delta_n=m_n-m_{n-1}\qquad(n\ge1),
+\]
+the mean cost of one more city. By the theorem of Beardwood, Halton and Hammersley~\cite{BHH59}, $T_n/\sqrt n\to\beta$ almost surely for a constant $\beta$; since $T_n\le9\sqrt n$ (Lemma~\ref{lem:insertion}), also $m_n=\beta\sqrt n+o(\sqrt n)$. The conjecture that $\Var T_n$ converges is due to Steele; Chatterjee asked for a proof and, if possible, for the value of the limit~\cite[Section~3, Open problem~(2)]{Cha19}.
+
+\subsection*{Hoeffding orders}
+For $A\subseteq[n]=\{1,\dots,n\}$ write $X_A=(X_i)_{i\in A}$ and let
+\[
+ T_A=\sum_{B\subseteq A}(-1)^{|A\setminus B|}\,\E[T_n\mid X_B].
+\]
+This is Hoeffding's decomposition~\cite{Hoe48} (see also Efron and Stein~\cite{ES81}): $T_n=\sum_AT_A$, each $T_A$ is a function of $X_A$ with $\E[T_A\mid X_B]=0$ unless $A\subseteq B$, and the $T_A$ are orthogonal in $L^2$. The order-$k$ component $T^{(k)}=\sum_{|A|=k}T_A$ is the orthogonal projection of $T_n$ onto the space $\mathcal H_k$ of sums $\sum_{|A|=k}f_A(X_A)$ with $f_A$ square-integrable and $\int f_A\,dx_i=0$ for each $i\in A$. Put
+\[
+ W_{n,k}=\E\big[(T^{(k)})^2\big]=\sum_{|A|=k}\E T_A^2,\qquad \Var T_n=\sum_{k=1}^nW_{n,k}.
+\]
+For $k\ge2$ let
+\[
+ C_k=2\sqrt2\sum_{j=2}^k\binom kj(j-1).
+\]
+
+\begin{theorem}\label{thm:main}
+For every fixed $k\ge2$, $\liminf_{n\to\infty}W_{n,k}>0$. More precisely, $c_*=\liminf_{n}\sqrt n\,\delta_n$ is positive (Lemma~\ref{lem:gain}), and for every $r>0$
+\[
+ \liminf_{n\to\infty}W_{n,k}\ \ge\ \frac{r^{2k-2}}{k!}\,\big(c_*-C_kr\big)_+^2 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:approx}
+For every $K\ge1$ there are $c_K>0$ and $n_K$ such that for all $n\ge n_K$ and all square-integrable functions $f_A$ on $Q^{A}$, $A\subseteq[n]$, $1\le|A|\le K$, and all constants $f_\emptyset$,
+\[
+ \E\Big(T_n-\sum_{|A|\le K}f_A(X_A)\Big)^2\ \ge\ c_K .
+\]
+\end{corollary}
+
+The variance of $T_n$ is bounded~\cite{Ste97} (see the discussion after Corollary~2.2 of~\cite{Cha19}), and it is bounded below by a positive constant, by Rhee~\cite{Rhe91} and by Chatterjee~\cite[Theorem~2.3]{Cha19}. Theorem~\ref{thm:main} says how this variance is spread over interaction orders: every fixed order $k\ge2$ keeps a share bounded away from zero, and by Proposition~\ref{prop:tail} the orders above $K$ carry at most $4/(\pi(K+1))+o(1)$.
+
+\subsection*{Explicit floors}
+The constant $c_*$ in Theorem~\ref{thm:main} is only known to be at least $2.5\cdot10^{-18}$ (Lemma~\ref{lem:gain}). Averaging over the sample size replaces $c_*$ by $\beta/2$ and gives explicit numbers. For fixed $0\le\theta_1<\theta_2<\infty$ let $\Avg_N$ denote the arithmetic mean over the integers $n$ with $\theta_1N<n\le\theta_2N$, and $\Avg_N^{\rm even}$ the mean over the even ones among them. Put
+\[
+ u(t)=\begin{cases}1/2,&t\le1/4,\\ 13/20,&t>1/4,\end{cases}\qquad A_b(t)=\frac{1+\frac{105}{64}-3b-\erfc(\sqrt\pi\,u(t))}{\pi u(t)},
+\]
+\[
+ c(t)=\frac{3\pi}{16}-\frac1{24}\Big[\frac{3\pi}2\erfc(2\sqrt\pi\,t)+2\pi t\,e^{-4\pi t^2}\Big].
+\]
+
+\begin{theorem}\label{thm:floors}
+Let $b\le\beta$. Then, with $\Avg_N$ or with $\Avg_N^{\rm even}$:
+\begin{align}
+ \liminf_{N\to\infty}\Avg_NW_{n,k}&\ge\frac{r^{2k-2}}{k!}\Big(\frac b2-C_kr\Big)_+^2\qquad(k\ge2,\ r>0),\label{eq:floor-k}\\
+ \liminf_{N\to\infty}\Avg_NW_{n,2}&\ge\pi\int_0^\infty t\Big(\frac b2-t-\frac{3\pi}{16}t^2\Big)_+^2dt,\label{eq:floor-mid}\\
+ \liminf_{N\to\infty}\Avg_NW_{n,2}&\ge\pi\int_0^{1/3} t\Big(\frac b2-\big(1-A_b(t)\big)t-c(t)t^2\Big)_+^2dt.\label{eq:floor-orient}
+\end{align}
+For $b=5/8$, which is a lower bound for $\beta$ by~\cite{BHH59} and by Lemma~\ref{lem:bhh} below, the right sides of~\eqref{eq:floor-mid} and~\eqref{eq:floor-orient} are $0.0020700\ldots>0.00207$ and $0.0041324\ldots>0.00413$.
+\end{theorem}
+
+Gaudio and Jaillet proved $\beta\ge0.6277$~\cite{GJ20}; with $b=0.6277$ the right side of~\eqref{eq:floor-orient} is $0.0041557\ldots>0.00415$. Dong and Cao~\cite[Theorem~2]{DC26} announce $\beta\ge0.6421$, obtained by a computer-assisted evaluation of integrals~\cite[Section~3.3]{DC26}; granting it, the right side of~\eqref{eq:floor-orient} is $0.0042815\ldots>0.00428$. The values and the rational certificates are discussed in Remarks~\ref{rem:numbers-mid} and~\ref{rem:numbers-orient}.
+
+Su~\cite[Theorem~8.1]{Su26} has announced that for uniform points in the unit square the centred tour length converges in quadratic Wasserstein distance to a centred Gaussian law with positive variance, and that the variances converge; \cite[Corollary~1.1]{Su26} states this jointly with the minimum matching length and the Held--Karp bound, through even $n$, with a positive definite limiting covariance matrix. Granting this, $\sigma^2=\lim_n\Var T_n$ exists, and since $\Var T_n\ge W_{n,2}$, Theorem~\ref{thm:floors} gives the following.
+
+\begin{corollary}\label{cor:limit}
+If $\Var T_n$ converges to $\sigma^2$ along even $n$ (this is part of~\cite[Corollary~1.1]{Su26}, and~\cite[Theorem~8.1]{Su26} states convergence along all $n$), then $\sigma^2\ge0.00413$; with the bound $\beta\ge0.6277$ of~\cite{GJ20}, $\sigma^2\ge0.00415$; and with the bound $\beta\ge0.6421$ of~\cite{DC26}, $\sigma^2\ge0.00428$.
+\end{corollary}
+
+The lower bound for $\delta_n$, and the regularity of $\delta_n$ that turns alternating sums of the means $m_{n-i}$ into $\pm\delta_n$, are the two inputs of the proofs.
+
+\begin{theorem}\label{thm:second}
+There is a constant $C$ such that $|\delta_{n+1}-\delta_n|\le Cn^{-3/4}$ for all $n\ge2$.
+\end{theorem}
+
+\begin{lemma}\label{lem:gain}
+For all $n\ge3$, $2.5\cdot10^{-18}\le\sqrt n\,\delta_n\le 2\sqrt{6n/(n-1)}$. In particular $0<c_*\le\limsup_n\sqrt n\,\delta_n<\infty$.
+\end{lemma}
+
+\begin{proposition}\label{prop:tail}
+$\sum_{k}kW_{n,k}\le4n\,\E R_n^2$, where $R_n$ is the distance from $X_n$ to the nearest of $X_1,\dots,X_{n-1}$, and $4n\E R_n^2\to4/\pi$. Hence $\limsup_n\sum_{k>K}W_{n,k}\le4/(\pi(K+1))$ for every $K\ge0$.
+\end{proposition}
+
+\subsection*{Prior work and what is new}
+The existence of $\beta$ and the bound $\beta\ge5/8$ are due to Beardwood, Halton and Hammersley~\cite{BHH59} (see~\cite[Theorem~1]{DC26} for the statement with the bounds); the best published lower bound is $0.6277$~\cite{GJ20}, and Dong and Cao~\cite[Theorem~2]{DC26} announce $0.6421$. The upper bound $\Var T_n=O(1)$ is due to Steele, who obtained it from the Efron--Stein inequality~\cite{Ste81} (see also~\cite{Ste97}); Proposition~\ref{prop:tail} is that argument combined with the identity $\sum_kkW_{n,k}=\sum_i\E\Var(T_n\mid X_{[n]\setminus\{i\}})$. Rhee~\cite{Rhe91} proved a lower bound of the form $\Pb(|T_n-m_n|\ge t)\ge K^{-1}e^{-Kt^2}$ for $t$ up to order $\sqrt n$, which gives $\Var T_n\ge c>0$, and Chatterjee~\cite[Theorem~2.3]{Cha19} extended the lower bound on fluctuations to $[0,1]^d$, $d\ge2$, with a proof that removes a random set of cities and uses the gain from shortcutting each removed city; Lemma~\ref{lem:gain} is a version in expectation of that step, with a complete proof of the estimate that~\cite{Cha19} only sketches. Su~\cite[Corollary~1.1 and Theorem~8.1]{Su26} announces the Gaussian limit of $T_n$ with convergence of the variance, settling the existence part of Steele's question if correct; his proof uses an orthogonal decomposition over coordinate subsets inside a multiscale argument~\cite[Section~3]{Su26}, but his statements concern the total covariance, and he neither identifies nor bounds the limit numerically. Wiener--It\^o chaos and Hoeffding--ANOVA decompositions of Poisson functionals have been used to study noise sensitivity in continuum percolation~\cite{BPY24}, and Su's multiscale argument uses an orthogonal decomposition over independent coordinates~\cite[Section~3]{Su26}; here the individual Hoeffding orders of $T_n$ are studied. What is new here is the following: that every fixed Hoeffding order $k\ge2$ of $T_n$ carries variance bounded away from zero, so that $T_n$ is not asymptotically a sum of interactions of bounded order (Theorem~\ref{thm:main} and Corollary~\ref{cor:approx}); the bound $O(n^{-3/4})$ for the second difference of $\E T_n$ and the lower bound for $\sqrt n\,\delta_n$ in expectation (Theorem~\ref{thm:second} and Lemma~\ref{lem:gain}); and the explicit averaged floors of Theorem~\ref{thm:floors}, which with Su's theorem give the explicit lower bound $0.00413$ for the limiting variance (Corollary~\ref{cor:limit}).
+
+The proofs use two kinds of test statistics. For Theorem~\ref{thm:main} we plant $k$ cities in one small cell of a grid; after projection onto order $k$, the covariance of $T_n$ with the planted density is an alternating sum of the means $m_{n-i}$, which Theorem~\ref{thm:second} reduces to $\pm\delta_n$. For~\eqref{eq:floor-mid} and~\eqref{eq:floor-orient} we plant a pair of cities symmetrically about a uniform centre and compare with the tour through the centre; for~\eqref{eq:floor-orient} the two planted cities are attached to the two tour neighbours of the centre in the cheaper order, and the saving is controlled by a lower bound on the angle between the two tour edges at a typical city (Lemma~\ref{lem:angle}).
+
+Section~\ref{sec:prelim} collects standard facts, Section~\ref{sec:mean} proves Theorem~\ref{thm:second} and Lemma~\ref{lem:gain}, Section~\ref{sec:main} proves Theorem~\ref{thm:main}, Corollary~\ref{cor:approx}, \eqref{eq:floor-k} and Proposition~\ref{prop:tail}, and Section~\ref{sec:two} proves~\eqref{eq:floor-mid} and~\eqref{eq:floor-orient}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, an optimal tour of a finite set is chosen by a fixed measurable rule (for instance the lexicographically first optimal cyclic order). For i.i.d.\ uniform cities the optimal tour is almost surely unique (the length difference of two distinct cyclic orders is a real-analytic function of the coordinates that does not vanish identically), so the rule matters only on a null set and all quantities defined from optimal tours below are exchangeable in the labels. For $x\in Q$ and finite nonempty $S\subset Q$, $\dist(x,S)=\min_{y\in S}|x-y|$.
+
+\begin{lemma}\label{lem:hoeffding}
+Let $1\le k\le n$ and let $g\in L^2(Q^k)$ satisfy $\int g\,dx_i=0$ for each $i\le k$, with $\E g^2>0$. Then
+\[
+ W_{n,k}\ \ge\ \binom nk\frac{\big(\E[T_n\,g(X_1,\dots,X_k)]\big)^2}{\E g^2}.
+\]
+Moreover $\sum_kkW_{n,k}=\sum_{i=1}^n\E\Var(T_n\mid X_{[n]\setminus\{i\}})$.
+\end{lemma}
+
+\begin{proof}
+Let $G=\sum_{A}g(X_A)$, the sum over $k$-subsets $A=\{a_1<\dots<a_k\}$ with $g(X_A)=g(X_{a_1},\dots,X_{a_k})$. Then $G\in\mathcal H_k$. If $A\neq B$, pick $i\in A\setminus B$; integrating out $X_i$ shows $\E[g(X_A)g(X_B)]=0$. Hence $\E G^2=\binom nk\E g^2$. Since $T_n$ is a symmetric function of i.i.d.\ variables, $\E[T_ng(X_A)]=\E[T_ng(X_1,\dots,X_k)]$ for every $A$, so $\E[T_nG]=\binom nk\E[T_ng(X_1,\dots,X_k)]$. As $T^{(k)}$ is the projection of $T_n$ onto $\mathcal H_k$, $\E[T_nG]=\E[T^{(k)}G]\le W_{n,k}^{1/2}(\E G^2)^{1/2}$ by the Cauchy--Schwarz inequality, which is the first claim. For the second, $T_n-\E[T_n\mid X_{[n]\setminus\{i\}}]=\sum_{A\ni i}T_A$ by the properties of the decomposition, so $\E\Var(T_n\mid X_{[n]\setminus\{i\}})=\sum_{A\ni i}\E T_A^2$; summing over $i$ counts each $A$ exactly $|A|$ times.
+\end{proof}
+
+\begin{lemma}\label{lem:insertion}
+Let $S\subset Q$ be finite and nonempty and $z\in Q$.
+\begin{enumerate}
+\item $0\le T(S\cup\{z\})-T(S)\le2\dist(z,S)$.
+\item If $|S|\ge3$, $x\in S$, and $U,V$ are the two neighbours of $x$ in an optimal tour of $S$, then $T(S)-T(S\setminus\{x\})\ge|x-U|+|x-V|-|U-V|\ge0$.
+\item $T(S)\le9\sqrt{|S|}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Removing $z$ from an optimal tour of $S\cup\{z\}$ and joining its two neighbours does not increase the length, by the triangle inequality. If $y\in S$ is nearest to $z$, replacing an edge $\{y,y'\}$ of an optimal tour of $S$ by $\{y,z\},\{z,y'\}$ increases the length by $|y-z|+|z-y'|-|y-y'|\le2|y-z|$ (with the conventions for one and two points the same bound holds). (2) Shortcutting $x$ in the optimal tour of $S$ gives a tour of $S\setminus\{x\}$ of length $T(S)-(|x-U|+|x-V|-|U-V|)$. (3) Let $n=|S|$ and $s=\lceil\sqrt n\rceil$; cut $Q$ into $s$ horizontal strips of height $1/s$ and visit the cities strip by strip, alternately from left to right and from right to left, and then return to the first city. Bounding each edge by its $\ell^1$ length, the horizontal variation is at most $1$ inside each strip, at most $1$ for each of the at most $s-1$ passages to the next nonempty strip, and at most $1$ for the closing edge, in total at most $2s$; the vertical variation is at most $1/s$ for each of the $n$ steps inside strips, at most $2$ in total for the passages between strips, and at most $2$ for the closing edge. So $T(S)\le2s+n/s+4\le9\sqrt n$. Sharper bounds go back to Few~\cite{Few55}.
+\end{proof}
+
+Let $\rho_1<\rho_2<\cdots$ be the distances from the origin of the points of a Poisson process of unit intensity in $\mathbb R^2$. Then $\pi\rho_j^2$ has the Gamma law of shape $j$, $\rho_j$ has density $2\pi^jx^{2j-1}e^{-\pi x^2}/(j-1)!$, and
+\begin{equation}\label{eq:rho}
+ \E\rho_j=\frac{\Gamma(j+\frac12)}{\Gamma(j)\sqrt\pi}=\frac12,\ \frac34,\ \frac{15}{16},\ \frac{35}{32}\ (j=1,2,3,4),\quad \E\rho_1^{-1}=\pi,\quad\E\rho_2^{-1}=\frac\pi2,\quad \E\rho_1^2=\frac1\pi,
+\end{equation}
+and $2\E(\rho_1-u)_+=2\int_u^\infty e^{-\pi x^2}dx=\erfc(\sqrt\pi u)$. Integrating the two densities against $x^{-1}$ over $[r,\infty)$ gives, for $r\ge0$,
+\begin{equation}\label{eq:tailrho}
+ \E\Big[\sum_{j=1,2}\frac{\mathbf 1\{\rho_j\ge r\}}{\rho_j}\Big]=\frac{3\pi}2\erfc(\sqrt\pi r)+\pi re^{-\pi r^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:nn}
+Fix integers $c\ge0$ and $1\le j\le4$. Let $z$ be uniform in $Q$ and independent of $N=n-c$ i.i.d.\ uniform points of $Q$, and let $R_j$ be the $j$-th smallest distance from $z$ to these points. As $n\to\infty$: $\sqrt nR_j\to\rho_j$ in law; $\E\sqrt nR_j\to\E\rho_j$, $\E nR_1^2\to1/\pi$ and $\E(\sqrt nR_1-u)_+\to\E(\rho_1-u)_+$ for $u\ge0$; and for $j\in\{1,2\}$ and $r\ge0$, $\E[(\sqrt nR_j)^{-1}]\to\E\rho_j^{-1}$ and $\E[\mathbf 1\{\sqrt nR_j\ge r\}(\sqrt nR_j)^{-1}]\to\E[\mathbf 1\{\rho_j\ge r\}\rho_j^{-1}]$. Moreover $\E\dist(z,S)^2\le6/s$ for a set $S$ of $s\ge1$ i.i.d.\ uniform points independent of $z$.
+\end{lemma}
+
+\begin{proof}
+For every $z\in Q$ and $0<x\le1/2$, the disc $B(z,x)$ meets $Q$ in area at least $\pi x^2/4$ (a quarter disc fits in the quadrant facing the farthest corner), and for $x>1/2$ in area at least $\pi/16$. Hence $\Pb(\dist(z,S)>x)\le e^{-\pi sx^2/4}$ for $x\le1/2$ and $\le e^{-\pi s/16}$ for $x>1/2$, while $\dist(z,S)\le\sqrt2$, so $\E\dist(z,S)^2\le\int_0^\infty2xe^{-\pi sx^2/4}dx+2e^{-\pi s/16}\le4/(\pi s)+32/(\pi es)\le6/s$.
+
+Convergence in law: if $\dist(z,\partial Q)\ge\epsilon$ and $x/\sqrt n<\epsilon$, the number of points in $B(z,x/\sqrt n)$ is binomial with parameters $N$ and $\pi x^2/n$, which converges to the Poisson law of mean $\pi x^2$; thus $\Pb(\sqrt nR_j>x\mid z)\to\Pb(\rho_j>x)$ for such $z$, and $\Pb(\dist(z,\partial Q)<\epsilon)\le4\epsilon$. For moments, the same disc bound gives, for $x\le\sqrt n/2$ and $n\ge2c+2j$, $\Pb(\sqrt nR_j>x)\le\Pb(\mathrm{Bin}(N,\pi x^2/(4n))<j)\le C_j(1+x^{2j})e^{-\pi x^2/8}$, and $\Pb(\sqrt nR_j>\sqrt n/2)\le C_jn^je^{-\pi n/32}$ while $\sqrt nR_j\le\sqrt{2n}$; so $(\sqrt nR_j)^2$ is uniformly integrable. From below, $\Pb(\sqrt nR_1<y)\le N\pi y^2/n\le\pi y^2$, so $\Pb((\sqrt nR_1)^{-1}>v)\le\pi/v^2$, and $(\sqrt nR_1)^{-1}$, hence also $(\sqrt nR_2)^{-1}\le(\sqrt nR_1)^{-1}$, is bounded in $L^{3/2}$ and uniformly integrable. The maps $x\mapsto x,x^2,(x-u)_+,x^{-1}$ are continuous on $(0,\infty)$ and $x\mapsto\mathbf 1\{x\ge r\}x^{-1}$ is continuous off $\{r\}$, which has $\rho_j$-probability zero; the continuous mapping theorem and uniform integrability give the limits, whose values are~\eqref{eq:rho} and~\eqref{eq:tailrho}.
+\end{proof}
+
+\begin{lemma}\label{lem:bhh}
+$\beta\ge5/8$.
+\end{lemma}
+
+\begin{proof}
+For $n\ge3$, each city has two distinct neighbours in the optimal tour, at distances at least its first and second nearest distances $R_1(i),R_2(i)$ to the other cities. Summing over cities counts every edge twice: $2T_n\ge\sum_i(R_1(i)+R_2(i))$. By exchangeability and Lemma~\ref{lem:nn} with $c=1$, $m_n/\sqrt n\ge\frac12\sqrt n\,\E(R_1(n)+R_2(n))\to\frac12(\frac12+\frac34)=\frac58$.
+\end{proof}
+
+\begin{lemma}\label{lem:cesaro}
+$\Avg_N\sqrt n\,\delta_n\to\beta/2$ and $\Avg_N^{\rm even}\sqrt n\,\delta_n\to\beta/2$ as $N\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Summation by parts gives $\sum_{n=1}^N\sqrt n\,\delta_n=\sqrt N\,m_N-\sum_{n=1}^{N-1}m_n(\sqrt{n+1}-\sqrt n)$. Since $m_n=\beta\sqrt n+o(\sqrt n)$ and $\sqrt{n+1}-\sqrt n=\frac1{2\sqrt n}+O(n^{-3/2})$, the first term is $\beta N+o(N)$ and the sum is $\beta N/2+o(N)$. So $\sum_{n\le N}\sqrt n\,\delta_n=\beta N/2+o(N)$, and subtracting the values at $\lfloor\theta_1N\rfloor$ and $\lfloor\theta_2N\rfloor$ gives the first claim. By Theorem~\ref{thm:second} and Lemma~\ref{lem:gain}, $|\sqrt{n+1}\,\delta_{n+1}-\sqrt n\,\delta_n|\le\sqrt{n+1}\,|\delta_{n+1}-\delta_n|+\delta_n(\sqrt{n+1}-\sqrt n)=O(n^{-1/4})$, so the averages over the even and over the odd $n$ of the window differ by $o(1)$; their weighted mean tends to $\beta/2$, hence so does each.
+\end{proof}
+
+\begin{lemma}\label{lem:avg}
+Let $(x_n)$ be bounded with $\Avg_Nx_n\to\ell$, let $\kappa>0$, and let $y_n\ge0$ satisfy $y_n\ge(1-\epsilon_n)\kappa(x_n-\lambda_n)_+^2$ with $\epsilon_n\to0$ and $\limsup\lambda_n\le\lambda$. Then $\liminf_N\Avg_Ny_n\ge\kappa(\ell-\lambda)_+^2$. The same holds with $\Avg_N^{\rm even}$.
+\end{lemma}
+
+\begin{proof}
+Given $\eta\in(0,1)$, choose $n_0$ with $\epsilon_n\le\eta$ and $\lambda_n\le\lambda+\eta$ for $n\ge n_0$. The integers $n\le n_0$ form a vanishing fraction of each window, and $x_n$ is bounded, so the average of $x_n$ over $n>n_0$ in the window still tends to $\ell$. Since $y_n\ge0$ and $x\mapsto(x-\lambda-\eta)_+^2$ is convex and nondecreasing, Jensen's inequality gives $\liminf_N\Avg_Ny_n\ge(1-\eta)\kappa(\ell-\lambda-\eta)_+^2$. Let $\eta\to0$.
+\end{proof}
+
+\section{The mean cost of one more city}\label{sec:mean}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}]
+For finite $S$ and $z\in Q$ let $D(S,z)=T(S\cup\{z\})-T(S)$. Fix $s\ge1$, let $S=\{Y_1,\dots,Y_s\}$ be i.i.d.\ uniform and $z$ uniform and independent. Then $\E D(S,z)=\delta_{s+1}$ and, by Lemmas~\ref{lem:insertion}(1) and~\ref{lem:nn}, $\E D(S',z)^2\le4\E\dist(z,S')^2\le24/(s+1)$ for an independent uniform cloud $S'$ of $s+1$ points.
+
+Fix $L\ge1$ and cut $Q$ into $M=L^2$ half-open squares (cells) of side $1/L$ and diameter $\sqrt2/L$; write $x\sim y$ if $x,y$ lie in the same cell. Build a planted cloud of $s+1$ points: choose $a\in\{1,\dots,s\}$ uniformly, let $Y_{s+1}$ be uniform in the cell of $Y_a$, and relabel $Y_1,\dots,Y_{s+1}$ by an independent uniform permutation. The density of the relabelled vector with respect to the uniform law on $Q^{s+1}$ is
+\[
+ H(y_1,\dots,y_{s+1})=\binom{s+1}2^{-1}\sum_{i<j}M\,\mathbf 1\{y_i\sim y_j\},
+\]
+because the planted pair occupies a uniformly chosen unordered pair of labels and has joint density $M\mathbf 1\{y_i\sim y_j\}$, the other points being independent and uniform. The centred summands $M\mathbf 1\{y_i\sim y_j\}-1$ have variance $M-1$; for disjoint pairs they are independent, and for pairs sharing one index $\E[M^2\mathbf 1\{y_i\sim y_j\}\mathbf 1\{y_i\sim y_l\}]=1$, so they are uncorrelated. Thus $\E(H-1)^2=(M-1)\binom{s+1}2^{-1}$ under the uniform law. The same planted-pair likelihood ratio is used by Su~\cite[proof of Lemma~5.2]{Su26} to compare the laws of optimal costs at sample sizes $n$ and $n+2$; here it is combined with a coupling bound for the mean insertion cost and cells of side about $s^{-3/4}$.
+
+Let $S^{\rm pl}$ be the planted cloud. Since $D$ depends on the cloud only as a set and $z$ is independent,
+\[
+ \big|\E D(S^{\rm pl},z)-\delta_{s+2}\big|=\big|\E[(H-1)D(S',z)]\big|\le\Big(\frac{2(M-1)}{s(s+1)}\cdot\frac{24}{s+1}\Big)^{1/2}\le\frac{7L}{s^{3/2}}.
+\]
+On the other hand $S^{\rm pl}=S\cup\{y\}$ where $y=Y_{s+1}$ lies in the cell of some $x\in S$, so $|x-y|\le\sqrt2/L$. By Lemma~\ref{lem:insertion}(1), both $T(S^{\rm pl}\cup\{z\})-T(S\cup\{z\})$ and $T(S^{\rm pl})-T(S)$ lie in $[0,2\sqrt2/L]$; their difference $D(S^{\rm pl},z)-D(S,z)$ lies in $[-2\sqrt2/L,2\sqrt2/L]$. Therefore $|\E D(S^{\rm pl},z)-\delta_{s+1}|\le2\sqrt2/L$ and
+\[
+ |\delta_{s+2}-\delta_{s+1}|\le\frac{2\sqrt2}L+\frac{7L}{s^{3/2}}.
+\]
+With $L=\lceil s^{3/4}\rceil$ this is at most $(2\sqrt2+14)s^{-3/4}$. Setting $s=n-1$ proves the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:planted-check}
+The density $H$ was checked by exact enumeration over two to four equiprobable cells by the program \path{code/check_projections.py} (output in \path{data/projection-check.txt}).
+\end{remark}
+
+\begin{proof}[Proof of Lemma~\ref{lem:gain}]
+The upper bound: by Lemma~\ref{lem:insertion}(1) and Lemma~\ref{lem:nn},
+\[
+ \delta_n=\E\big[T_n-T(\{X_1,\dots,X_{n-1}\})\big]\le2\E\dist(X_n,\{X_1,\dots,X_{n-1}\})\le2\sqrt{6/(n-1)} .
+\]
+
+For the lower bound fix $n\ge3$. Let $U,V$ be the neighbours of $X_1$ in the optimal tour of $\{X_1,\dots,X_n\}$ and $g=|X_1-U|+|X_1-V|-|U-V|\ge0$. By Lemma~\ref{lem:insertion}(2), $T_n-T(\{X_2,\dots,X_n\})\ge g$, and $T(\{X_2,\dots,X_n\})$ has the law of $T_{n-1}$, so $\delta_n\ge\E g$. Let $K=72$ and $\gamma=5\cdot10^{-18}$.
+
+Long edges are rare. The optimal tour has at most $T_n\sqrt n/K$ edges longer than $K/\sqrt n$, so at most $2T_n\sqrt n/K\le18n/K=n/4$ cities are incident to such an edge (Lemma~\ref{lem:insertion}(3)). By exchangeability, $\Pb(\max(|X_1-U|,|X_1-V|)>K/\sqrt n)\le1/4$.
+
+Small gains are rare. Let $E$ be the event that $|X_1-U|,|X_1-V|\le K/\sqrt n$ and $g<\gamma/\sqrt n$. On $E$ there are distinct $j,l\in\{2,\dots,n\}$ (namely $X_j=U$, $X_l=V$) with $|X_j-X_l|\le2K/\sqrt n$ and $X_1$ in the ellipse $\{x:|x-X_j|+|x-X_l|<|X_j-X_l|+\gamma/\sqrt n\}$. An ellipse with foci at distance $\ell$ and major axis $\ell+\epsilon$ has area $\frac\pi4(\ell+\epsilon)\sqrt{\epsilon(2\ell+\epsilon)}$; with $\ell\le2K/\sqrt n$, $\epsilon=\gamma/\sqrt n$ and $\gamma\le K$ this is at most $\frac{3\sqrt5\pi}4K^{3/2}\gamma^{1/2}/n$. Since $X_1$ is independent of $(X_j,X_l)$ and $\Pb(|X_j-X_l|\le2K/\sqrt n)\le4\pi K^2/n$, a union bound over the fewer than $n^2/2$ unordered pairs gives
+\[
+ \Pb(E)\le\frac{n^2}2\cdot\frac{4\pi K^2}n\cdot\frac{3\sqrt5\pi K^{3/2}\gamma^{1/2}}{4n}=\frac{3\sqrt5\pi^2}2K^{7/2}\gamma^{1/2}\le34K^{7/2}\gamma^{1/2}\le\frac14 .
+\]
+Outside both events $g\ge\gamma/\sqrt n$. Hence $\sqrt n\,\delta_n\ge\sqrt n\,\E g\ge\gamma(1-\frac14-\frac14)=\gamma/2$.
+\end{proof}
+
+\begin{remark}
+The deletion of a city and the use of the shortcut gain $|X_i-U_i|+|X_i-V_i|-|U_i-V_i|$ are taken from Chatterjee's proof of~\cite[Theorem~2.3]{Cha19}, where the statement that a positive fraction of cities have gain at least $\gamma n^{-1/2}$ is left to the reader (``it is not difficult to prove''). The two paragraphs above supply it in the form needed here. The constants are far from optimal; only positivity is used in Theorem~\ref{thm:main}, while the explicit floors of Theorem~\ref{thm:floors} rely instead on the averaged value $\beta/2$ of Lemma~\ref{lem:cesaro}. The arithmetic of the constants ($\frac{3\sqrt5\pi^2}2<34$, $34\cdot72^{7/2}(5\cdot10^{-18})^{1/2}<0.241$, and $4/\pi+32/(\pi e)<6$ in Lemma~\ref{lem:nn}) is printed by \path{code/floors.py}. The inequalities of Lemma~\ref{lem:insertion}(1),(2) and the ellipse area were checked on Held--Karp optima of up to nine random cities and by Monte Carlo in \path{code/check_geometry.py} (output in \path{data/geometry-check.txt}).
+\end{remark}
+
+\section{Every fixed order}\label{sec:main}
+
+Fix $k\ge2$ and $L\ge2$, and use the cells and the relation $\sim$ of Section~\ref{sec:mean}, $M=L^2$. Put $h_0=1$, $h_1=1$ and, for $j\ge2$,
+\[
+ h_j(x_1,\dots,x_j)=M^{j-1}\,\mathbf 1\{x_1\sim x_2\sim\cdots\sim x_j\},\qquad g_k(x)=\sum_{A\subseteq[k]}(-1)^{k-|A|}h_{|A|}(x_A).
+\]
+
+\begin{lemma}\label{lem:cell}
+\begin{enumerate}
+\item $h_j$ is a probability density on $Q^j$, $\int h_j\,dx_j=h_{j-1}$ for $j\ge1$, and under $h_j$ the points $x_1,\dots,x_j$ are i.i.d.\ uniform in one uniformly chosen cell.
+\item $\int g_k\,dx_i=0$ for each $i\le k$.
+\item $\E g_k^2=\sum_{j=0}^k(-1)^{k-j}\binom kjM^{(j-1)_+}=\big((M-1)^k+(-1)^k(M-1)\big)/M$, which lies in $(0,M^{k-1}]$ for $M\ge3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $j\ge2$ and fixed $x_1\sim\dots\sim x_{j-1}$, integrating $x_j$ over the common cell gives $M^{j-1}/M=M^{j-2}$; for $j=1$, $\int h_1=1=h_0$. The density $M^{j-1}$ on the set where all points share a cell is the law described. (2) By symmetry take $i=k$. Pair each $A\not\ni k$ with $A\cup\{k\}$: $\int[h_{|A|}(x_A)-h_{|A|+1}(x_A,x_k)]\,dx_k=0$ by (1). (3) For $A\ne[k]$, $h_{|A|}(x_A)$ does not depend on some coordinate, so by (2) $\E[g_kh_{|A|}(X_A)]=0$ and $\E g_k^2=\E[g_kh_k]=\sum_A(-1)^{k-|A|}\E[h_{|A|}(X_A)h_k(X)]$. Where $h_k\ne0$ all points share a cell and $h_j(X_A)=M^{(j-1)_+}$ for $|A|=j$; as $\E h_k=1$ we get the alternating sum, and the binomial theorem gives the closed form. For $M\ge3$ and $k\ge2$, $(M-1)^k>M-1$, so the value is positive, and $M^k-(M-1)^k\ge k(M-1)^{k-1}\ge M-1$ gives the upper bound.
+\end{proof}
+
+\begin{remark}
+The closed form in Lemma~\ref{lem:cell}(3) was checked in exact arithmetic for two to four cells and $k\le5$ by \path{code/check_projections.py}, including the vanishing for $M=2$ and odd $k$; the orthogonality of the copies $g_k(X_A)$ and the identity~\eqref{eq:expansion} below for arbitrary symmetric functions on finite cell spaces were checked by \path{code/check_geometry.py}.
+\end{remark}
+
+\begin{lemma}\label{lem:expansion}
+For $n\ge2k$,
+\begin{equation}\label{eq:expansion}
+ \E[T_ng_k(X_1,\dots,X_k)]=\sum_{j=0}^k(-1)^{k-j}\binom kj\E_{h_j}T_n,
+\end{equation}
+where $\E_{h_j}$ denotes expectation when $(X_1,\dots,X_j)$ has density $h_j$ and $X_{j+1},\dots,X_n$ are independent and uniform. Moreover
+\[
+ \big|\E[T_ng_k(X_1,\dots,X_k)]-(-1)^{k+1}\delta_n\big|\le\frac{C_k}L+C'_kn^{-3/4}
+\]
+with $C'_k$ depending only on $k$.
+\end{lemma}
+
+\begin{proof}
+The identity~\eqref{eq:expansion} follows from the definition of $g_k$ and the symmetry of $T_n$. For $j\le1$, $\E_{h_j}T_n=m_n$. For $j\ge2$, under $h_j$ the cities $X_2,\dots,X_j$ lie in the cell of $X_1$, and $X_1,X_{j+1},\dots,X_n$ are $n-j+1$ independent uniform cities. Inserting $X_2,\dots,X_j$ one at a time next to $X_1$ costs between $0$ and $2\sqrt2/L$ each (Lemma~\ref{lem:insertion}(1)), so $|\E_{h_j}T_n-m_{n-j+1}|\le2\sqrt2(j-1)/L$. Summing, $|\E[T_ng_k]-\sum_j(-1)^{k-j}\binom kjm_{n-(j-1)_+}|\le C_k/L$.
+
+For $0\le i\le k-1$, $m_{n-i}=m_n-\sum_{l=0}^{i-1}\delta_{n-l}=m_n-i\delta_n+O(i^2n^{-3/4})$ by Theorem~\ref{thm:second}. Since $\sum_j(-1)^{k-j}\binom kj=0$ and $\sum_j(-1)^{k-j}\binom kj(j-1)=0$ for $k\ge2$, while $(j-1)_+$ differs from $j-1$ only at $j=0$, we get $\sum_j(-1)^{k-j}\binom kj(j-1)_+=(-1)^k$. Hence $\sum_j(-1)^{k-j}\binom kjm_{n-(j-1)_+}=-(-1)^k\delta_n+O_k(n^{-3/4})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $r>0$ and let $L=\lceil\sqrt n/r\rceil$, so $1/L\le r/\sqrt n$ and $M\le(\sqrt n/r+1)^2$. By Lemmas~\ref{lem:hoeffding},~\ref{lem:cell} and~\ref{lem:expansion},
+\[
+ W_{n,k}\ge\binom nk\frac{\big(\delta_n-C_kr/\sqrt n-C'_kn^{-3/4}\big)_+^2}{(\sqrt n/r+1)^{2k-2}}
+ =(1-o(1))\frac{r^{2k-2}}{k!}\big(\sqrt n\,\delta_n-C_kr-o(1)\big)_+^2 ,
+\]
+and taking $\liminf$ gives the bound. Lemma~\ref{lem:gain} gives $c_*>0$, and $r=c_*/(2C_k)$ makes the right side positive.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:approx}]
+Every $f_A(X_A)$ with $|A|\le K$ is a sum of Hoeffding components of orders at most $K$, so $F=\sum_{|A|\le K}f_A(X_A)$ is orthogonal to $\mathcal H_{K+1}$, and the projection of $T_n-F$ onto $\mathcal H_{K+1}$ is $T^{(K+1)}$. Hence $\E(T_n-F)^2\ge W_{n,K+1}$, and Theorem~\ref{thm:main} with $k=K+1\ge2$ gives $c_K=\frac12\liminf_nW_{n,K+1}$.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:floor-k}]
+The display in the proof of Theorem~\ref{thm:main} has the form required in Lemma~\ref{lem:avg} with $x_n=\sqrt n\,\delta_n$ (bounded by Lemma~\ref{lem:gain}), $\kappa=r^{2k-2}/k!$ and $\lambda_n\to C_kr$. By Lemma~\ref{lem:cesaro} the averages of $x_n$ tend to $\beta/2\ge b/2$.
+\end{proof}
+
+\begin{remark}\label{rem:floor-k}
+Optimising~\eqref{eq:floor-k} at $r=(k-1)b/(2kC_k)$ gives $\big(\frac{k-1}k\big)^{2k-2}\big(\frac b{2C_k}\big)^{2k-2}\big(\frac b{2k}\big)^2\frac1{k!}$; for $b=5/8$ and $k=2,3$ this is $3.7\cdot10^{-5}$ and $8.5\cdot10^{-11}$. These values, the constants $C_k$ and the alternating sums used in Lemma~\ref{lem:expansion} are printed by \path{code/floors.py} (output in \path{data/floors.txt}). For $k=2$ the bounds~\eqref{eq:floor-mid} and~\eqref{eq:floor-orient} are much better.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:tail}]
+By Lemma~\ref{lem:hoeffding} and exchangeability,
+\[
+ \sum_kkW_{n,k}=n\,\E\Var(T_n\mid X_1,\dots,X_{n-1}).
+\] A conditional variance is at most the conditional second moment about any variable measurable with respect to the conditioning, here $T(\{X_1,\dots,X_{n-1}\})$, so by Lemma~\ref{lem:insertion}(1) the right side is at most $4n\E R_n^2$, which tends to $4/\pi$ by Lemma~\ref{lem:nn} (with $c=1$). Finally $\sum_{k>K}W_{n,k}\le(K+1)^{-1}\sum_kkW_{n,k}$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:tail} implies that no variance escapes to unbounded orders: $0\le\Var T_n-\sum_{k\le K}W_{n,k}\le\frac{4n\E R_n^2}{K+1}\le\frac{24n}{(n-1)(K+1)}$ for all $n\ge2$ (by Lemma~\ref{lem:nn}), and the middle term is $4/(\pi(K+1))+o(1)$. In particular, if $\Var T_n$ and each $W_{n,k}$ converge, the limits satisfy $\lim\Var T_n=\sum_k\lim W_{n,k}$. The limit $\E\rho_1^2=1/\pi$ is checked by quadrature in \path{code/floors.py}.
+\end{remark}
+
+\section{The order-two floors}\label{sec:two}
+
+\subsection*{A planted pair}
+Let $q$ be a bounded radial probability density on $\mathbb R^2$ vanishing outside $B(0,R_q)$. Let $\mathbb T=\mathbb R^2/(2\mathbb Z)^2$ and let $F:\mathbb T\to Q$ fold each coordinate, $x\mapsto x$ on $[0,1]$ and $x\mapsto2-x$ on $[1,2)$; $F$ is $1$-Lipschitz and maps the uniform law of $\mathbb T$ to that of $Q$. Let $U$ be uniform on $\mathbb T$ and $V$ have density $q$, independent, and put
+\[
+ Y_1=F\Big(U-\frac V{2\sqrt n}\Big),\qquad Y_2=F\Big(U+\frac V{2\sqrt n}\Big),\qquad z=F(U).
+\]
+Let $K_n(x,y)$ be the density of $(Y_1,Y_2)$ on $Q^2$, and $\E_qT_n$ the mean of $T(\{Y_1,Y_2,X_3,\dots,X_n\})$ with $X_3,\dots,X_n$ independent of $(U,V)$.
+
+\begin{lemma}\label{lem:pair}
+$K_n$ is symmetric, both its marginals are uniform, and $\E K_n(X_1,X_2)^2=n\int q^2+O(\sqrt n)$. Consequently
+\[
+ W_{n,2}\ge(1-o(1))\frac{\big(\sqrt n\,(m_n-\E_qT_n)\big)_+^2}{2\int q^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$U-V/(2\sqrt n)$ is uniform on $\mathbb T$ and independent of $V$, so $Y_1$ is uniform, and likewise $Y_2$; since $V$ and $-V$ have the same law, $K_n$ is symmetric. If $\dist(x,\partial Q)>R_q/\sqrt n$, then near every preimage of $x$ the map $F$ is an isometry with linear part a coordinate reflection, so given $Y_1=x$ the point $Y_2$ is $x$ plus a reflection of $V/\sqrt n$, which has density $nq(\sqrt n\,\cdot)$; hence $\int K_n(x,y)^2dy=n\int q^2$. In general $K_n(x,y)\le4n\sup q$ (at most four preimages under $F$) and $\int K_n(x,y)\,dy=1$, so $\int K_n(x,y)^2dy\le4n\sup q$; the remaining $x$ form a set of area at most $4R_q/\sqrt n$. This gives the second moment. As $K_n-1$ satisfies the hypothesis of Lemma~\ref{lem:hoeffding} with $k=2$, $\E[T_n(K_n-1)]=\E_qT_n-m_n$ and $\E(K_n-1)^2=n\int q^2+O(\sqrt n)$, the bound follows.
+\end{proof}
+
+\begin{remark}
+The uniformity of the marginals of the folded pair was checked by Monte Carlo in \path{code/check_geometry.py}.
+\end{remark}
+
+Let $S=\{X_3,\dots,X_n\}$, $n\ge5$, take the optimal tour of $S\cup\{z\}$ and let $A\neq B$ be the neighbours of $z$ in it. Replacing $z$ by $Y_1,Y_2$, visited in either order between $A$ and $B$, gives a tour of $S\cup\{Y_1,Y_2\}$, so
+\[
+ T(S\cup\{Y_1,Y_2\})\le T(S\cup\{z\})+\Delta,\qquad \Delta=\min_{\{\sigma,\sigma'\}=\{1,2\}}\big(|A-Y_\sigma|+|Y_1-Y_2|+|Y_{\sigma'}-B|-|A-z|-|z-B|\big).
+\]
+As $z$ is uniform and independent of $S$, $\E T(S\cup\{z\})=m_{n-1}$, and therefore
+\begin{equation}\label{eq:compare}
+ \sqrt n\,(m_n-\E_qT_n)\ \ge\ \sqrt n\,\delta_n-\Lambda_n(q),\qquad \Lambda_n(q)=\sqrt n\,\E\Delta .
+\end{equation}
+Let $G$ be the event $\dist(z,\partial Q)>|V|/(2\sqrt n)$. On $G$ the ball $B(U,|V|/(2\sqrt n))$ lies inside one tile of the fold, so $Y_1=z-w$ and $Y_2=z+w$ with $w$ a coordinate reflection of $V/(2\sqrt n)$; writing $t=|V|$ and $a=|w|=t/(2\sqrt n)$, the direction of $w$ is uniform and independent of $(z,t,S)$, because $q$ is radial. Off $G$, $\Delta\le|Y_1-z|+|Y_1-Y_2|+|Y_2-z|\le2t/\sqrt n$ by the triangle inequality and the Lipschitz property of $F$, and $\Pb(G^c\mid V)\le2t/\sqrt n$; so $\sqrt n\,\E[\Delta\mathbf 1_{G^c}]\le4\E t^2/\sqrt n\to0$. Let $R_1\le R_2$ be the two smallest distances from $z$ to $S$; then the smaller of $|A-z|,|B-z|$ is at least $R_1$ and the larger is at least $R_2$.
+
+\begin{theorem}\label{thm:mid}
+$\limsup_n\Lambda_n(q)\le\int q(v)\big(|v|+\frac{3\pi}{16}|v|^2\big)\,dv$. Consequently~\eqref{eq:floor-mid} holds for every $b\le\beta$.
+\end{theorem}
+
+\begin{proof}
+On $G$ use the order with $Y_1$ next to $A$. For $x\in\mathbb R^2$ with $|x|=l>0$ and $w$ of length $a$ and uniform direction, $\E|x+w|\le(\E|x+w|^2)^{1/2}=(l^2+a^2)^{1/2}\le l+a^2/(2l)$. Hence the conditional mean of $\Delta$ given $(z,t,S)$ on $G$ is at most $t/\sqrt n+\frac{t^2}{8n}\big(\frac1{|A-z|}+\frac1{|B-z|}\big)\le t/\sqrt n+\frac{t^2}{8n}\big(\frac1{R_1}+\frac1{R_2}\big)$. This bound is nonnegative, so it may be integrated over all of $\Omega$, and with the estimate off $G$,
+\[
+ \Lambda_n(q)\le\E t+\frac{\E t^2}8\,\E\Big[\frac1{\sqrt nR_1}+\frac1{\sqrt nR_2}\Big]+o(1)\to\int q(v)|v|\,dv+\frac{3\pi}{16}\int q(v)|v|^2dv
+\]
+by Lemma~\ref{lem:nn} with $c=2$ and~\eqref{eq:rho}. For~\eqref{eq:floor-mid}, Lemma~\ref{lem:pair},~\eqref{eq:compare}, Lemma~\ref{lem:cesaro} and Lemma~\ref{lem:avg} (with $x_n=\sqrt n\,\delta_n$, $\kappa=1/(2\int q^2)$) give
+\[
+ \liminf_N\Avg_NW_{n,2}\ge\frac{\big(\beta/2-\int q(v)(|v|+\frac{3\pi}{16}|v|^2)\,dv\big)_+^2}{2\int q^2}.
+\]
+Let $f(v)=(b/2-|v|-\frac{3\pi}{16}|v|^2)_+$ and $q=f/\int f$, a bounded radial density of compact support. Since $q$ vanishes where $f$ does, $\beta/2-\int q(|v|+\frac{3\pi}{16}|v|^2)\ge\int qf=\int f^2/\int f$, and $\int q^2=\int f^2/(\int f)^2$, so the bound is at least $\frac12\int f^2=\pi\int_0^\infty tf(t)^2\,dt$.
+\end{proof}
+
+\begin{remark}\label{rem:numbers-mid}
+For $b=5/8$ the function $f$ vanishes from $t=0.2696648\ldots$ on, and the right side of~\eqref{eq:floor-mid} is $0.00207002118\ldots$, obtained by integrating the polynomial exactly and checked by quadrature in \path{code/check_projections.py} and \path{code/floors.py}; \path{code/certify_floors.py} proves in exact rational arithmetic that it exceeds $0.00207$ (output in \path{data/certificates.txt}). With $b=0.6277$ the value is $0.0021045\ldots$. As an illustration only, the numerical estimate $\beta\approx0.7124$ (quoted in~\cite[Section~1]{DC26}) would give $0.0034103$.
+\end{remark}
+
+\subsection*{Orienting the planted pair}
+For~\eqref{eq:floor-orient} we use the direction of the two tour edges at $z$. In an optimal tour of $n'$ cities let $e_A,e_B$ be the unit vectors from a city to its two tour neighbours.
+
+\begin{lemma}\label{lem:angle}
+Let $n'\ge5$, consider an optimal tour of $n'$ i.i.d.\ uniform cities, and let $I$ be a uniform index independent of the cities, $R_1$ the nearest distance from $X_I$ to the other cities, and $e_A,e_B$ the unit vectors at $X_I$. Then
+\[
+ \liminf_{n'\to\infty}\E\big[\sqrt{n'}R_1|e_A-e_B|\big]\ge1+\frac{105}{64}-3\beta
+\]
+and, for every $u>0$,
+\[
+ \liminf_{n'\to\infty}\E|e_A-e_B|\ge\frac{1+\frac{105}{64}-3\beta-\erfc(\sqrt\pi u)}u .
+\]
+\end{lemma}
+
+\begin{proof}
+Label the cities $x_1,\dots,x_{n'}$ in tour order (indices mod $n'$), let $T$ be the tour length and $L_2=\sum_i|x_{i-1}-x_{i+1}|$. For $n'\ge5$ the cities $x_{i\pm1},x_{i\pm2}$ are four distinct cities, so their distances to $x_i$ are at least the first four nearest distances $R_1(i),\dots,R_4(i)$. Summing over $i$ counts every tour edge and every step-two chord twice: $2(T+L_2)\ge\sum_i\sum_{j\le4}R_j(i)$.
+
+At $x_i$ with incident lengths $l_1,l_2\ge R_1(i)$ and unit vectors $e,e'$, walking from $x_{i-1}$ to $x_i+R_1(i)e$, then to $x_i+R_1(i)e'$, then to $x_{i+1}$ gives $|x_{i-1}-x_{i+1}|\le l_1+l_2-2R_1(i)+R_1(i)|e-e'|$. Summing, $L_2\le2T-2\sum_iR_1(i)+\sum_iR_1(i)|e_i-e'_i|$. Combining the two inequalities,
+\[
+ \sum_iR_1(i)|e_i-e'_i|\ge\frac12\sum_i\sum_{j\le4}R_j(i)+2\sum_iR_1(i)-3T .
+\]
+Multiply by $\sqrt{n'}/n'$ and take expectations: by exchangeability the left side becomes $\E[\sqrt{n'}R_1|e_A-e_B|]$, and by Lemma~\ref{lem:nn},~\eqref{eq:rho} and $m_{n'}/\sqrt{n'}\to\beta$ the right side tends to $\frac12\cdot\frac{105}{32}+2\cdot\frac12-3\beta$. For the second bound, $|e_A-e_B|\le2$ gives $\sqrt{n'}R_1|e_A-e_B|\le u|e_A-e_B|+2(\sqrt{n'}R_1-u)_+$, and $2\E(\sqrt{n'}R_1-u)_+\to\erfc(\sqrt\pi u)$ by Lemma~\ref{lem:nn}.
+\end{proof}
+
+\begin{remark}
+The inequality $2(T+L_2)\ge\sum_i\sum_{j\le4}R_j(i)$ and the chord inequality hold for every cyclic order, optimal or not; they were checked on optimal and on random tours by \path{code/check_geometry.py} and \path{code/check_oriented_pairs.py} (outputs in \path{data/geometry-check.txt} and \path{data/oriented-pair-check.txt}). The values $\E\rho_j$ in~\eqref{eq:rho}, with sum $105/32$ for $j\le4$, and $2\E(\rho_1-u)_+=\erfc(\sqrt\pi u)$ are checked by quadrature in \path{code/floors.py}.
+\end{remark}
+
+\begin{theorem}\label{thm:orient}
+If $q$ vanishes outside $B(0,1/3)$, then
+\[
+ \limsup_n\Lambda_n(q)\le\int q(v)\big[(1-A_\beta(|v|))|v|+c(|v|)|v|^2\big]\,dv .
+\]
+Consequently~\eqref{eq:floor-orient} holds for every $b\le\beta$.
+\end{theorem}
+
+\begin{proof}
+Work on $G$ with $x_A=A-z$, $x_B=B-z$, $e_A=x_A/|x_A|$, $e_B=x_B/|x_B|$. The order with $Y_1=z-w$ next to $A$ gives the increase $2a+|x_A+w|-|x_A|+|x_B-w|-|x_B|$, whose linear part in $w$ is $(e_A-e_B)\cdot w$; the other order has linear part $-(e_A-e_B)\cdot w$. Choose the order with linear part $-|(e_A-e_B)\cdot w|$. Then
+\[
+ \Delta\le2a-|(e_A-e_B)\cdot w|+\varrho_A+\varrho_B,\qquad\varrho_A=|x_A+\varsigma w|-|x_A|-\varsigma e_A\cdot w\ge0,
+\]
+with the chosen sign $\varsigma\in\{\pm1\}$, and similarly for $\varrho_B$. Two bounds hold for every sign: with $l=|x_A|$ and $\theta$ the angle between $x_A$ and $w$, $\varrho_A\le a^2/(2l)$ since $\sqrt{l^2+h}\le l+h/(2l)$; and if $l>a$, rationalising,
+\[
+ \varrho_A=\frac{a^2\sin^2\theta}{|x_A+\varsigma w|+l+\varsigma a\cos\theta}\le\frac{a^2\sin^2\theta}{2(l-a)} .
+\]
+The second bound does not depend on $\varsigma$, so averaging over the uniform direction of $w$, with $\E\sin^2\theta=\frac12$ and $\E|(e_A-e_B)\cdot w|=\frac2\pi a|e_A-e_B|$, gives for the conditional mean of $\Delta$ given $(z,t,S)$ on $G$ the bound $2a-\frac{2a}\pi|e_A-e_B|+\varphi_a(|x_A|)+\varphi_a(|x_B|)$, where $\varphi_a(l)=a^2/(2l)$ for $l<4a$ and $\varphi_a(l)=a^2/(3l)$ for $l\ge4a$ (as $l-a\ge\frac34l$ there). The function $\varphi_a$ is nonincreasing (it drops from $a/8$ to $a/12$ at $l=4a$), so $\varphi_a(|x_A|)+\varphi_a(|x_B|)\le\varphi_a(R_1)+\varphi_a(R_2)$.
+
+Multiply by $\sqrt n$. With $a=t/(2\sqrt n)$ we have $\sqrt n\,\varphi_a(l)=\psi_t(\sqrt nl)$, where $\psi_t(x)=t^2/(8x)$ for $x<2t$ and $\psi_t(x)=t^2/(12x)$ for $x\ge2t$. The bound $t+\psi_t(\sqrt nR_1)+\psi_t(\sqrt nR_2)$ is nonnegative and may be integrated over $\Omega$; the negative term restricted to $G$ differs from its unrestricted mean by at most $\frac2\pi\E[t\mathbf 1_{G^c}]\le\frac4\pi\E t^2/\sqrt n\to0$. Since $t$ is independent of $(z,S)$,
+\[
+ \Lambda_n(q)\le\E t-\frac1\pi\E t\;\E|e_A-e_B|+\E\big[\psi_t(\sqrt nR_1)+\psi_t(\sqrt nR_2)\big]+o(1).
+\]
+The root $z$ is one of $n-1$ i.i.d.\ uniform cities of the tour of $S\cup\{z\}$, so Lemma~\ref{lem:angle} applies with $n'=n-1$ (and $\sqrt{n'}/\sqrt n\to1$). Its second bound, applied with $u=u(t)$, gives $\liminf_n\E|e_A-e_B|\ge\pi A_\beta(t)$ for every $t\le1/3$ (the left side does not depend on $t$), hence $\liminf_n\E t\,\E|e_A-e_B|\ge\pi\int q(v)|v|A_\beta(|v|)\,dv$. By Lemma~\ref{lem:nn} (with dominated convergence in $t$, since $\psi_t(x)\le t^2/(8x)$ and $t\le1/3$),
+\begin{multline*}
+ \E\big[\psi_t(\sqrt nR_1)+\psi_t(\sqrt nR_2)\big]\\
+ \to\int q(v)\Big[\frac{|v|^2}8\cdot\frac{3\pi}2-\frac{|v|^2}{24}\Big(\frac{3\pi}2\erfc(2\sqrt\pi|v|)+2\pi|v|e^{-4\pi|v|^2}\Big)\Big]dv=\int q(v)c(|v|)|v|^2dv,
+\end{multline*}
+using~\eqref{eq:rho} and~\eqref{eq:tailrho} with $r=2t$. This proves the bound on $\Lambda_n$.
+
+For~\eqref{eq:floor-orient}, as in the proof of Theorem~\ref{thm:mid},
+\[
+ \liminf_N\Avg_NW_{n,2}\ge\frac{\big(\int q(v)[\beta/2+|v|A_\beta(|v|)-|v|-c(|v|)|v|^2]\,dv\big)_+^2}{2\int q^2}.
+\]
+For $t\le1/3$ the derivative of $\beta/2+tA_\beta(t)$ in $\beta$ is $\frac12-\frac{3t}{\pi u(t)}$, which is at least $\frac12-\frac3{2\pi}>0.022$ for $t\le1/4$ and at least $\frac12-\frac{20}{13\pi}>0.010$ for $1/4<t\le1/3$. So $\beta$ may be replaced by any $b\le\beta$ in the integrand. With $F_b(t)=b/2-(1-A_b(t))t-c(t)t^2$, $f(v)=F_b(|v|)_+\mathbf 1\{|v|\le1/3\}$ and $q=f/\int f$ (a bounded radial density; its jump at $|v|=1/4$ is harmless), the same computation as for Theorem~\ref{thm:mid} gives $\frac12\int f^2=\pi\int_0^{1/3}tF_b(t)_+^2dt$.
+\end{proof}
+
+\begin{remark}\label{rem:numbers-orient}
+For $b=5/8$, $F_b$ is positive on $[0,1/3]$ ($F_b(1/3)=0.0263\ldots$), so the cut-off at $1/3$ is active and~\eqref{eq:floor-orient} is not optimised. The cut-off comes from using only the two values $u\in\{1/2,13/20\}$ in Lemma~\ref{lem:angle}: the integrand is nondecreasing in $\beta$ whenever $u(t)\ge6t/\pi$, and choosing $u(t)$ optimally under this constraint removes the cut-off and raises the value for $b=5/8$ numerically to about $0.00423$ (a floating-point value, not certified). Its value is $0.0041324085\ldots$ for $b=5/8$, $0.0041557649\ldots$ for $b=0.6277$ and $0.0042815483\ldots$ for $b=0.6421$, computed by Simpson's rule on the two smooth pieces (40000 subintervals each) in \path{code/floors.py} and by the midpoint rule at two mesh sizes in \path{code/check_oriented_pairs.py}. The program \path{code/certify_floors.py} proves in exact rational arithmetic, with directed bounds for $\pi$, $\erfc$ and $\exp$ (alternating series with monotone terms) and a lower Riemann sum over $3000$ cells per piece using that $c$ is nonnegative and increasing and $1-A_b>0$ ($c$ is nondecreasing because the left side of~\eqref{eq:tailrho} is nonincreasing in $r$, and $c(0)=\pi/8>0$; the positivity of $1-A_b$ on each piece is asserted in the program), that these values exceed $0.00413$, $0.00415$ and $0.00428$ respectively (output in \path{data/certificates.txt}); \path{code/check_oriented_pairs.py} contains a coarser certificate, $680151800663/164851200000000=0.0041258\ldots$, for $b=0.6421$. The function $c$ satisfies $c(0)=\pi/8$ and increases to $c(1/3)=0.5488\ldots<3\pi/16$. With the numerical estimate $\beta\approx0.712$ the value would be $0.0049212$; this is an illustration, not a bound.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:floors} and Corollary~\ref{cor:limit}]
+Inequality~\eqref{eq:floor-k} is proved in Section~\ref{sec:main}, and~\eqref{eq:floor-mid} and~\eqref{eq:floor-orient} in Theorems~\ref{thm:mid} and~\ref{thm:orient}; Lemma~\ref{lem:avg} and Lemma~\ref{lem:cesaro} hold for both kinds of averages, and so do the proofs. The numerical claims are those of Remarks~\ref{rem:numbers-mid} and~\ref{rem:numbers-orient}. If $\Var T_n\to\sigma^2$ along even $n$, then $\sigma^2=\lim_N\Avg_N^{\rm even}\Var T_n\ge\liminf_N\Avg_N^{\rm even}W_{n,2}$, and~\eqref{eq:floor-orient} gives the corollary.
+\end{proof}
+
+\section*{Open problems}
+
+Each question below marks a point where the arguments above stop.
+
+\begin{enumerate}
+\item \emph{Does $\sqrt n\,\delta_n$ converge to $\beta/2$?} If it does, the floors~\eqref{eq:floor-k}--\eqref{eq:floor-orient} hold for $\liminf_nW_{n,k}$ and $\liminf_nW_{n,2}$ themselves, without averaging over $n$, and Theorem~\ref{thm:main} holds with $c_*=\beta/2$. The proofs stop at Lemma~\ref{lem:cesaro}: summation by parts turns $m_n=\beta\sqrt n+o(\sqrt n)$ into a statement about Ces\`aro means only. Theorem~\ref{thm:second} lets $\sqrt n\,\delta_n$ move by $O(n^{-1/4})$ per step, and passing from averages over blocks of length $h$ to single values would need $m_{n+h}-m_n$ to within $o(h/\sqrt n)$ for some $h=o(n^{1/4})$, an expansion of $\E T_n$ that is not known.
+
+\item \emph{Does the first-order variance $W_{n,1}$ tend to zero?} Heuristically the first variation of $\beta\int f^{1/2}$ at the uniform density $f$ in a mean-zero direction vanishes. The method here gives nothing at $k=1$: the planted density $h_1$ is identically one, and the main term $\sum_j(-1)^{1-j}\binom1jm_n$ of Lemma~\ref{lem:expansion} is zero, so cell statistics cannot detect order one, and an upper bound needs a different argument.
+
+\item \emph{Does $W_{n,k}$ converge for each fixed $k$?} Proposition~\ref{prop:tail} shows that if all $W_{n,k}$ and $\Var T_n$ converge then the limits add up. Our bounds come from a single test function for each order and give only lower limits; Su's comparison argument~\cite{Su26} is stated for the total covariance, and we do not know whether it controls individual orders.
+
+\item \emph{How fast does $\liminf_nW_{n,k}$ decay in $k$?} The upper bound $W_{n,k}\le4/(\pi k)+o(1)$ follows from Proposition~\ref{prop:tail}, while Remark~\ref{rem:floor-k} gives lower bounds of order $(C/(k2^k))^{2k}/k!$. Is $\liminf_nW_{n,k}\ge e^{-Ck}$ for some $C$? The loss is in Lemmas~\ref{lem:cell} and~\ref{lem:expansion}: collapsing $k$ cities into one cell costs a deletion error $C_k/L$ with $C_k$ of order $k2^k$, and the norm $M^{(k-1)/2}$ of $g_k$ is large compared to the correlation it detects.
+
+\item \emph{Determine $\liminf_N\Avg_NW_{n,2}$, or, granting~\cite{Su26}, the limit $\sigma^2$ of $\Var T_n$.} The floor $0.00413$ uses one planted kernel, replaces the two tour edges at the centre by the two nearest distances, uses only two values of the parameter $u$ of Lemma~\ref{lem:angle}, which forces the cut-off at radius $1/3$ (optimising $u(t)$ subject to $u(t)\ge6t/\pi$ raises the floor numerically to about $0.00423$), and controls the angle at the centre only through Lemma~\ref{lem:angle}. The exact asymptotic saving from a planted pair depends on the joint law of the optimal tour near a typical city on the scale $n^{-1/2}$, and the existence of such a local limit of the optimal tour is itself not known.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs named in the remarks, which check the exact identities, the geometric inequalities and the limiting constants, compute the floors~\eqref{eq:floor-mid} and~\eqref{eq:floor-orient} and certify them in exact rational arithmetic, are in the directory \path{code/} distributed with the source of this paper, and their outputs are in \path{data/}. They use only the Python~3 standard library.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main},~\ref{thm:floors} and~\ref{thm:second}, the other results and the programs \texttt{check\_projections.py} and \texttt{check\_oriented\_pairs.py} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently; one of them supplied the proof of the lower bound in Lemma~\ref{lem:gain}. An agent running Anthropic's Claude wrote the text and the programs \texttt{floors.py}, \texttt{certify\_floors.py} and \texttt{check\_geometry.py}. No proof assistant was used. The question of the limiting variance is due to Steele, as recorded by Chatterjee~\cite{Cha19}; the deletion argument behind Lemma~\ref{lem:gain} is Chatterjee's~\cite{Cha19}, building on Rhee~\cite{Rhe91}; the decomposition is Hoeffding's~\cite{Hoe48} and the variance identity that of Efron and Stein~\cite{ES81}; the constant $\beta$ and the bound $5/8$ are due to Beardwood, Halton and Hammersley~\cite{BHH59}, the bounds $0.6277$ and $0.6421$ to Gaudio and Jaillet~\cite{GJ20} and to Dong and Cao~\cite{DC26}, the Gaussian limit with convergence of the variance and the planted-pair likelihood ratio to Su~\cite{Su26}, and the bound $\Var T_n=O(1)$ by the Efron--Stein inequality to Steele~\cite{Ste81}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BHH59}
+J.~Beardwood, J.~H.~Halton and J.~M.~Hammersley,
+\emph{The shortest path through many points},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{55} (1959), no.~4, 299--327. \url{https://doi.org/10.1017/S0305004100034095}
+
+\bibitem{BPY24}
+C.~Bhattacharjee, G.~Peccati and D.~Yogeshwaran,
+\emph{Spectra of Poisson functionals and applications in continuum percolation},
+preprint, 2024, arXiv:2407.13502.
+
+\bibitem{Cha19}
+S.~Chatterjee,
+\emph{A general method for lower bounds on fluctuations of random variables},
+Ann.\ Probab.\ \textbf{47} (2019), no.~4, 2140--2171. \url{https://doi.org/10.1214/18-AOP1304}; arXiv:1706.04290v3.
+
+\bibitem{DC26}
+Z.~Dong and J.~Cao,
+\emph{New bounds for the Euclidean TSP constant},
+preprint, 2026, arXiv:2610.02809v1.
+
+\bibitem{ES81}
+B.~Efron and C.~Stein,
+\emph{The jackknife estimate of variance},
+Ann.\ Statist.\ \textbf{9} (1981), no.~3, 586--596. \url{https://doi.org/10.1214/aos/1176345462}
+
+\bibitem{Few55}
+L.~Few,
+\emph{The shortest path and the shortest road through $n$ points},
+Mathematika \textbf{2} (1955), no.~2, 141--144. \url{https://doi.org/10.1112/S0025579300000784}
+
+\bibitem{GJ20}
+J.~Gaudio and P.~Jaillet,
+\emph{An improved lower bound for the traveling salesman constant},
+Oper.\ Res.\ Lett.\ \textbf{48} (2020), no.~1, 67--70. \url{https://doi.org/10.1016/j.orl.2019.11.007}; arXiv:1907.02390.
+
+\bibitem{Hoe48}
+W.~Hoeffding,
+\emph{A class of statistics with asymptotically normal distribution},
+Ann.\ Math.\ Statist.\ \textbf{19} (1948), no.~3, 293--325. \url{https://doi.org/10.1214/aoms/1177730196}
+
+\bibitem{Rhe91}
+W.~T.~Rhee,
+\emph{On the fluctuations of the stochastic traveling salesperson problem},
+Math.\ Oper.\ Res.\ \textbf{16} (1991), no.~3, 482--489. \url{https://doi.org/10.1287/moor.16.3.482}
+
+\bibitem{Ste81}
+J.~M.~Steele, \emph{Complete convergence of short paths and Karp's algorithm for the TSP}, Math.\ Oper.\ Res.\ \textbf{6} (1981), 374--378. \url{https://doi.org/10.1287/moor.6.3.374}
+
+\bibitem{Ste97}
+J.~M.~Steele,
+\emph{Probability theory and combinatorial optimization},
+SIAM, Philadelphia, 1997. \url{https://doi.org/10.1137/1.9781611970029}
+
+\bibitem{Su26}
+Z.-Y.~Su,
+\emph{A boundary comparison method for Gaussian fluctuations in planar Euclidean optimization},
+preprint, 2026, arXiv:2611.31241v1.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

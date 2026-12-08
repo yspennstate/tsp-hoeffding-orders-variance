@@ -1,0 +1,9 @@
+insertion and shortcut-gain bounds: deletions checked 975
+four-neighbour inequality on 400 tours; chord inequality at 7586 vertices
+remainder bounds: max excess -1.4267140689821762e-13 2.6862053877178214e-16
+mean |(e_A-e_B).w| / |e_A-e_B| = 0.6366197723740867  2/pi = 0.6366197723675814
+ellipse area l=0.3 eps=0.05: Monte Carlo 0.04952 formula 0.04956
+ellipse area l=1.0 eps=0.01: Monte Carlo 0.11260 formula 0.11246
+ellipse area l=0.05 eps=0.2: Monte Carlo 0.04807 formula 0.04810
+folded pair: max relative deviation of 25-cell marginal histograms 0.0159
+expansion identity, orthogonality and norm formula: exact, 4 cases

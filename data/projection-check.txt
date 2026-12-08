@@ -1,0 +1,18 @@
+cell norm 2 2 1
+cell norm 2 3 0
+cell norm 2 4 1
+cell norm 2 5 0
+cell norm 3 2 2
+cell norm 3 3 2
+cell norm 3 4 6
+cell norm 3 5 10
+cell norm 4 2 3
+cell norm 4 3 6
+cell norm 4 4 21
+cell norm 4 5 60
+planted laws 2 5 passed
+planted laws 3 4 passed
+planted laws 4 4 passed
+25 optima and all specified shortcuts passed
+beta, support radius, variance floor 0.625 0.2696648848031461 0.0020700211863342696
+beta, support radius, variance floor 0.712 0.30220385597632016 0.0034103395285222686

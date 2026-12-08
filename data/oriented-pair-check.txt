@@ -1,0 +1,5 @@
+exact rational certificate 680151800663/164851200000000 decimal 0.004125852894385967
+step-two geometric inequalities 500
+beta 0.625 oriented floor 0.0041324085
+beta 0.6421 oriented floor 0.0042815483
+beta 0.712 oriented floor 0.0049212208
