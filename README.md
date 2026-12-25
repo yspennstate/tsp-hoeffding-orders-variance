@@ -1,5 +1,7 @@
 # Every fixed Hoeffding order carries variance of the random planar travelling salesman tour
 
+Zenodo: [doi:10.5281/zenodo.24987836](https://doi.org/10.5281/zenodo.24987836) (all versions).
+
 Yitzchak Shmalo
 
 Let T_n be the length of the shortest closed tour through n independent uniform points of the unit square, and let W_{n,k} be the variance of the order-k term of its Hoeffding decomposition, the sum over all k-sets of cities of the components that depend on exactly those cities. We prove that liminf W_{n,k} > 0 for every fixed k >= 2. Consequently, for every fixed K, no sum of functions each depending on at most K cities approximates T_n in mean square with an error tending to zero. Two ingredients may be of independent interest: the mean cost delta_n = E T_n - E T_{n-1} of one more city satisfies |delta_{n+1} - delta_n| = O(n^{-3/4}), and sqrt(n) delta_n is bounded below by a positive constant, by a complete version of a deletion argument of Chatterjee. Averaged over sample sizes n in macroscopic windows, the order-two variance is at least 0.00413; with a published lower bound for the Beardwood-Halton-Hammersley constant the bound becomes 0.00415, and with a recent computer-assisted one it becomes 0.00428. Combined with the Gaussian limit theorem recently announced by Su, which includes convergence of the variance, this shows that the limiting variance of T_n is at least 0.00413, provided Su's theorem holds. The variance carried by orders above K is at most 4/(pi(K+1)) + o(1).
